@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year Diya 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    height: 100vh;
+    background: radial-gradient(circle at top, #1a2a3a, #000);
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+  }
+
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 2;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .card {
+    background: rgba(0, 0, 0, 0.45);
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 0 30px #00f7ff;
+    max-width: 360px;
+  }
+
+  h1 {
+    color: #00f7ff;
+    margin-bottom: 5px;
+    text-shadow: 0 0 10px #00f7ff;
+  }
+
+  h2 {
+    color: #ff6ec7;
+    margin-top: 0;
+    text-shadow: 0 0 10px #ff6ec7;
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .heart {
+    font-size: 45px;
+    animation: beat 1.2s infinite;
+    margin-top: 12px;
+  }
+
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+  }
+
+  .secret {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #ffd1ec;
+    display: none;
+  }
+
+  button {
+    margin-top: 15px;
+    background: transparent;
+    border: 1px solid #00f7ff;
+    color: #00f7ff;
+    padding: 8px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: 0 0 10px #00f7ff;
+  }
+
+  button:hover {
+    background: #00f7ff;
+    color: black;
+  }
+
+  .floating {
+    position: fixed;
+    font-size: 24px;
+    animation: floatUp 2s linear forwards;
+    pointer-events: none;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-120px); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+  <div class="card" onclick="spawnKiss(event)">
+    <h1>🎉 Happy New Year 🎉</h1>
+    <h2>Diya Kutttaahhh 💋</h2>
+
+    <p>
+      A new year, new dreams, and brighter smiles ✨  
+      Thank you for making everything feel special 💙  
+      May this year bring you happiness, success, and peace.
+    </p>
+
+    <div class="heart">❤️</div>
+
+    <button onclick="toggleSecret(event)">Tap for a secret 💌</button>
+    <div class="secret" id="secretMsg">
+      You are truly special 🌙💖  
+      Never stop being you ✨
+    </div>
+  </div>
+</div>
+
+<script>
+/* FIREWORKS */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function createFirework() {
+  const x = Math.random() * canvas.width;
+  const y = Math.random() * canvas.height / 2;
+  const colors = ["#ff4ecd", "#00f7ff", "#ffd700", "#ff5733"];
+
+  for (let i = 0; i < 60; i++) {
+    particles.push({
+      x, y,
+      dx: (Math.random() - 0.5) * 6,
+      dy: (Math.random() - 0.5) * 6,
+      life: 100,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    });
+  }
+}
+
+function animateFireworks() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach((p, i) => {
+    p.x += p.dx;
+    p.y += p.dy;
+    p.life--;
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (p.life <= 0) particles.splice(i, 1);
+  });
+
+  requestAnimationFrame(animateFireworks);
+}
+
+setInterval(createFirework, 1200);
+animateFireworks();
+
+/* KISS + HEART FLOAT */
+function spawnKiss(e) {
+  const emojis = ["💋", "❤️", "💖", "😘"];
+  const span = document.createElement("span");
+  span.className = "floating";
+  span.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+  span.style.left = e.clientX + "px";
+  span.style.top = e.clientY + "px";
+  document.body.appendChild(span);
+  setTimeout(() => span.remove(), 2000);
+}
+
+/* SECRET MESSAGE */
+function toggleSecret(e) {
+  e.stopPropagation();
+  const msg = document.getElementById("secretMsg");
+  msg.style.display = msg.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
+      </html>
